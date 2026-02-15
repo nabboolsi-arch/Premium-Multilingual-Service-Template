@@ -956,8 +956,7 @@ footer hr {
 
 /* ================= RTL / LTR ================= */
 
-[dir="rtl"] .social-header,
-[dir="rtl"] nav ul.nav-links {
+[dir="rtl"] .social-header {
     flex-direction: row;
 }
 
@@ -972,48 +971,73 @@ footer p i {
 /* ================= RESPONSIVE (MOBILE-FIRST) ================= */
 
 @media (max-width: 768px) {
+    nav {
+        overflow-x: hidden;
+    }
+
     .nav-inner {
         padding: 12px 16px;
     }
 
     .hamburger {
         display: flex;
+        position: relative;
+        z-index: 1100;
     }
 
+    /* Full-screen overlay menu – LTR and RTL identical */
     nav ul.nav-links {
         display: none;
-        position: absolute;
-        top: 100%;
+        position: fixed;
+        top: 0;
         left: 0;
         right: 0;
+        width: 100%;
+        height: 100vh;
         flex-direction: column;
-        background: rgba(255, 255, 255, 0.98);
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(255, 255, 255, 0.95);
         backdrop-filter: blur(10px);
-        padding: 16px;
-        gap: 0;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        margin-inline: 0;
+        -webkit-backdrop-filter: blur(10px);
+        padding: 24px 16px;
+        margin: 0;
+        gap: 12px;
+        list-style: none;
+        z-index: 1050;
+        overflow-x: hidden;
+        overflow-y: auto;
+        box-sizing: border-box;
     }
 
     nav ul.nav-links.is-open {
         display: flex;
     }
 
-    nav ul.nav-links li {
-        margin-inline-end: 0;
-        border-block-end: 1px solid rgba(10, 35, 81, 0.08);
+    /* RTL: same vertical centering (no row/float overrides) */
+    [dir="rtl"] nav ul.nav-links {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
     }
 
-    nav ul.nav-links li:last-child {
-        border-block-end: none;
+    nav ul.nav-links li {
+        margin: 0;
+        width: 100%;
+        max-width: 280px;
+        border: none;
     }
 
     nav ul.nav-links a,
     nav ul.nav-links .lang-switcher {
+        display: flex;
+        align-items: center;
         justify-content: center;
         width: 100%;
-        padding: 14px 16px;
+        padding: 16px 24px;
         min-height: 48px;
+        text-align: center;
     }
 
     .brand {
@@ -1206,5 +1230,10 @@ footer p i {
 @media (min-width: 769px) {
     nav ul.nav-links {
         display: flex;
+        flex-direction: row;
+    }
+
+    [dir="rtl"] nav ul.nav-links {
+        flex-direction: row;
     }
 }
